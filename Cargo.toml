@@ -5,7 +5,7 @@ members = [".", "python"]
 version = "0.2.10"
 edition = "2024"
 license = "Apache-2.0"
-repository = "https://github.com/baseten/basetenkenizer"
+repository = "https://github.com/basetenlabs/basetenkenizer"
 homepage = "https://www.baseten.co"
 documentation = "https://www.baseten.co"
 
