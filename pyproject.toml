@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.23.0"]
 
 [project.urls]
 Homepage = "https://www.baseten.co"
-Repository = "https://github.com/baseten/basetenkenizer"
+Repository = "https://github.com/basetenlabs/basetenkenizer"
 
 [project.optional-dependencies]
 tiktoken = ["tiktoken>=0.13.0"]
