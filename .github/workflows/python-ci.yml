@@ -51,7 +51,7 @@ jobs:
           fi
 
       - name: Install Python test dependencies
-        run: python -m pip install --upgrade pip maturin pytest transformers==4.57.1 jinja2
+        run: python -m pip install --upgrade pip maturin==1.16.0 pytest transformers==4.57.1 jinja2
 
       - name: Build and install basetenkenizer
         run: maturin build --release --out dist && pip install dist/*.whl
