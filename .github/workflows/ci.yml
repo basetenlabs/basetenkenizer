@@ -58,7 +58,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install maturin
-        run: pip install maturin
+        run: pip install maturin==1.16.0
 
       - name: Build and install wheel
         run: maturin build --release --out dist && pip install dist/*.whl
@@ -101,7 +101,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install maturin
-        run: pip install maturin
+        run: pip install maturin==1.16.0
 
       - name: Build and install wheel
         run: maturin build --release --out dist && pip install dist/*.whl
