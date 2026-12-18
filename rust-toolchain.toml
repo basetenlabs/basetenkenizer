@@ -1,6 +1,6 @@
 # The Rust release every build uses, CI and release wheels alike, instead of
-# whatever stable is newest. maturin-action reads it; the workflows'
-# rust-toolchain steps name the same version.
+# whatever stable is newest. maturin-action reads it, and the workflows install
+# it with `rustup toolchain install`.
 [toolchain]
 channel = "1.100.1"
 components = ["rustfmt", "clippy"]

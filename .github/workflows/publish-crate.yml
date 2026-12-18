@@ -14,9 +14,10 @@ jobs:
         with:
           persist-credentials: false
           ref: main
-      - uses: chainguard-actions/dtolnay-rust-toolchain@7b7b95556805186e9eb5b44efdafea3a47dbaa56 # v1
-        with:
-          toolchain: 1.100.1 # keep in step with rust-toolchain.toml
+      # The runner's rustup installs the version and components named in
+      # rust-toolchain.toml.
+      - name: Install Rust
+        run: rustup toolchain install
       - name: Verify package
         run: cargo publish -p basetenkenizer --dry-run --locked
       - name: Publish crate
