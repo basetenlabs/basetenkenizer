@@ -220,9 +220,6 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'workflow_dispatch' }}
     needs: [linux, musllinux, windows, macos]
-    # PyPI trusts this repository's build-release-basetenkenizer.yml in the
-    # pypi environment (trusted publishing), so no PyPI token is stored here.
-    environment: pypi
     permissions:
       contents: read
       id-token: write
@@ -233,15 +230,29 @@ jobs:
         uses: chainguard-actions/actions-attest-build-provenance@0699c27a1665715521269f386b1e718f6f1d861b # v1.4.4
         with:
           subject-path: "wheels-*/*"
-      - name: Collect wheels
-        if: ${{ inputs.publish_pypi }}
-        run: |
-          mkdir dist
-          cp wheels-*/* dist/
+
+  # Only this job enters the pypi environment, which deploys from main only.
+  # PyPI trusts build-release-basetenkenizer.yml in that environment (trusted
+  # publishing), so no PyPI token is stored here. A run with publish
+  # unchecked never reaches it, so it can build from any branch.
+  publish:
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    if: ${{ inputs.publish_pypi }}
+    needs: [release]
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: chainguard-actions/actions-download-artifact@75db10217d80f4a4c7e15d54b2dd9adfc6c78f83 # v4.3.0
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
       # Upstream pypa, not the chainguard-actions fork: the fork's Docker
       # image cannot be pulled from GHCR.
       - name: Publish to PyPI
-        if: ${{ inputs.publish_pypi }}
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/
